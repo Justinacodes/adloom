@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx playwright *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000)",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -Confirm:$false)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/dashboard)",
+      "Bash(curl -s http://localhost:3000/dashboard)",
+      "Bash(python3 -c \"import sys,json,re; t=sys.stdin.read\\(\\); m=re.search\\(r'\\\\\"message\\\\\":\\\\\"\\([^\\\\\"]+\\)\\\\\"', t\\); print\\(m.group\\(1\\) if m else t[:500]\\)\")",
+      "PowerShell(ls c:\\\\Users\\\\dell\\\\adloom\\\\src\\\\generated\\\\ -ErrorAction SilentlyContinue; if \\(-not \\(Test-Path c:\\\\Users\\\\dell\\\\adloom\\\\src\\\\generated\\)\\) { \"DOES NOT EXIST\" })",
+      "Bash(python3 -c \"import sys,re; t=sys.stdin.read\\(\\); m=re.search\\(r'\\\\\"message\\\\\":\\\\\"\\([^\\\\\"]{0,300}\\)', t\\); print\\(m.group\\(1\\) if m else 'OK - no error message'\\)\")"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

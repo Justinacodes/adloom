@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Business {
+  id             String   @id @default(cuid())
+  clerkUserId    String   @unique
+  name           String
+  description    String?
+  category       String?
+  targetAudience String?
+  tone           String   @default("professional")
+  brandColors    Json     @default("{\"primary\":\"#e64a19\",\"secondary\":\"#1b5e3b\"}")
+  logoUrl        String?
+  onboarded      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  products    Product[]
+  generations Generation[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  businessId  String
+  name        String
+  description String?
+  price       Float?
+  imageUrl    String?
+  category    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
+
+model Generation {
+  id         String   @id @default(cuid())
+  businessId String
+  prompt     String
+  imageUrl   String?
+  type       String   @default("FLYER")
+  status     String   @default("PENDING")
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
